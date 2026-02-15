@@ -1,0 +1,34 @@
+[package]
+name = "velocity"
+version = "0.1.0"
+description = "Lightweight desktop music player"
+authors = ["Velocity"]
+edition = "2021"
+rust-version = "1.70"
+
+[lib]
+name = "velocity_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-shell = "2"
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["fs", "io-util"] }
+dirs = "5"
+walkdir = "2"
+id3 = "1"
+chrono = { version = "0.4", features = ["serde"] }
+which = "6"
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+zip = "2"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"
